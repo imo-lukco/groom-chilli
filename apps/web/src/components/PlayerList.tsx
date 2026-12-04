@@ -1,7 +1,9 @@
 import { Player, VoteValue } from '../types';
+import { skin } from '../skins';
 import './PlayerList.css';
 
 const AVATARS = ['🧑‍🍳', '👨‍🍳', '👩‍🍳', '🌮', '🪅', '🎸', '🦜', '🌵', '🎺', '🎉'];
+const avatarPool = skin.playerAvatars ?? AVATARS;
 
 function hashName(name: string) {
   let hash = 0;
@@ -11,17 +13,17 @@ function hashName(name: string) {
 
 // Give every player a distinct avatar within the room. Start from the name's
 // preferred slot, then linear-probe to the next free one so identical/colliding
-// hashes no longer share an icon (unique until the pool of 10 is exhausted).
+// hashes no longer share an icon (unique until the pool is exhausted).
 function assignAvatars(players: Player[]): Map<string, string> {
   const used = new Set<number>();
   const map = new Map<string, string>();
   for (const p of players) {
-    let idx = hashName(p.name) % AVATARS.length;
-    for (let tries = 0; used.has(idx) && tries < AVATARS.length; tries++) {
-      idx = (idx + 1) % AVATARS.length;
+    let idx = hashName(p.name) % avatarPool.length;
+    for (let tries = 0; used.has(idx) && tries < avatarPool.length; tries++) {
+      idx = (idx + 1) % avatarPool.length;
     }
     used.add(idx);
-    map.set(p.id, AVATARS[idx]);
+    map.set(p.id, avatarPool[idx]);
   }
   return map;
 }

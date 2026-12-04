@@ -9,4 +9,6 @@ export const chilli: Skin = {
   tagline: 'Rate the spiciness of your tasks!',
   confettiHappy: ['🌶️', '🫑', '🔥', '🌮', '🪅', '💀'],
   confettiSad: ['🥀', '😭', '💔', '😢', '🌧️', '😩', '😿', '🫠'],
+  bannerDecor: null,
+  playerAvatars: null,
 };

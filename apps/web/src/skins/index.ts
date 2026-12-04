@@ -1,9 +1,10 @@
 import type { Skin, SkinDateRange } from './types';
 import { chilli } from './chilli';
 import { halloween } from './halloween';
+import { christmas } from './christmas';
 
 // To add a skin: create <name>.ts (+ <name>.css scoped to [data-skin="<name>"]) and list it here.
-const SKINS: Skin[] = [chilli, halloween];
+const SKINS: Skin[] = [chilli, halloween, christmas];
 
 function isInRange({ from, to }: SkinDateRange, today: string): boolean {
   return from <= to ? today >= from && today <= to : today >= from || today <= to;

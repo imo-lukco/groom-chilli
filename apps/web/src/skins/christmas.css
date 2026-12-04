@@ -1,0 +1,167 @@
+/* Christmas skin - every rule is scoped to <html data-skin="christmas">.
+   The primary stays red, so the red-tinted base states need no overrides.
+   The falling snow is ChristmasSnow.tsx (react-snowfall), rendered inside the banner. */
+
+:root[data-skin="christmas"] {
+  --bg:        #FBF3E6;
+  --primary:   #B3202A;
+  --primary-h: #8E1820;
+  --accent:    #C98A1E;
+  --glow:      #FFE3A1;
+  --snow:      #FFFFFF;
+  --snow-shade:#DDE6EC;
+  --pine:      #2F6B3A;
+  --bulb-gold: #FFC93C;
+  --bulb-amber:#FF8A3D;
+  --wire:      #3A2418;
+}
+
+/* ── Banner ──────────────────────────────────────── */
+[data-skin="christmas"] .banner {
+  padding-bottom: 46px;
+  /* The snow ledge drips below the banner; still clip sideways so the emoji strip cannot scroll the page */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+[data-skin="christmas"] .banner::before {
+  content: '🎄 ❄️ 🎁 ⭐ ❄️ 🎄 🎁 ❄️ ⭐ 🎄';
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: .9;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--glow) 70%, transparent));
+}
+/* Keep the title and tagline above the falling snow */
+[data-skin="christmas"] .banner h1,
+[data-skin="christmas"] .banner p {
+  position: relative;
+  z-index: 1;
+}
+/* White flakes pass behind white text, so the tagline needs a shadow to stay readable */
+[data-skin="christmas"] .banner p {
+  text-shadow: 0 1px 3px rgba(0,0,0,.35);
+}
+[data-skin="christmas"] .banner h1 {
+  color: var(--snow);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 55%, transparent), 2px 3px 0 rgba(0,0,0,.3);
+}
+
+/* A string of lights along the bottom of the banner.
+   One 192px tile holds four bulbs (gold, pine, amber, snow) 48px apart, each with a halo and a cap.
+   Shifting the tile by 48px in four steps makes the colors chase along the wire. */
+[data-skin="christmas"] .banner::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  height: 20px;
+  z-index: 1;
+  background:
+    /* caps */
+    radial-gradient(3px 2.5px at 24px 2px,  var(--wire) 98%, transparent),
+    radial-gradient(3px 2.5px at 72px 2px,  var(--wire) 98%, transparent),
+    radial-gradient(3px 2.5px at 120px 2px, var(--wire) 98%, transparent),
+    radial-gradient(3px 2.5px at 168px 2px, var(--wire) 98%, transparent),
+    /* bulbs */
+    radial-gradient(4.5px 6.5px at 24px 9px,  var(--bulb-gold) 96%, transparent),
+    radial-gradient(4.5px 6.5px at 72px 9px,  var(--pine) 96%, transparent),
+    radial-gradient(4.5px 6.5px at 120px 9px, var(--bulb-amber) 96%, transparent),
+    radial-gradient(4.5px 6.5px at 168px 9px, var(--snow) 96%, transparent),
+    /* halos */
+    radial-gradient(11px 12px at 24px 9px,  color-mix(in srgb, var(--bulb-gold) 55%, transparent), transparent),
+    radial-gradient(11px 12px at 72px 9px,  color-mix(in srgb, var(--pine) 40%, transparent), transparent),
+    radial-gradient(11px 12px at 120px 9px, color-mix(in srgb, var(--bulb-amber) 55%, transparent), transparent),
+    radial-gradient(11px 12px at 168px 9px, color-mix(in srgb, var(--snow) 50%, transparent), transparent),
+    /* wire: one sagging arc per 48px tile, shifted 24px so its ends meet the caps */
+    radial-gradient(24px 8px at 24px -1px, transparent 84%, var(--wire) 87%, var(--wire) 95%, transparent 98%);
+  background-size: 192px 20px, 192px 20px, 192px 20px, 192px 20px,
+                   192px 20px, 192px 20px, 192px 20px, 192px 20px,
+                   192px 20px, 192px 20px, 192px 20px, 192px 20px,
+                   48px 20px;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 24px 0;
+  animation: christmas-lights 2.4s steps(4) infinite;
+  pointer-events: none;
+}
+
+/* A ledge of snow along the bottom of the banner, made like the vote card caps.
+   It is a div from ChristmasSnow.tsx, because both banner pseudo-elements are taken. */
+[data-skin="christmas"] .christmas-banner-snow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 30px;
+  z-index: 1;
+  background:
+    /* drips, one 160px tile */
+    radial-gradient(6px 7px at 20px 19px,  var(--snow) 96%, transparent),
+    radial-gradient(9px 11px at 62px 19px, var(--snow) 96%, transparent),
+    radial-gradient(5px 6px at 104px 19px, var(--snow) 96%, transparent),
+    radial-gradient(7px 9px at 138px 19px, var(--snow) 96%, transparent),
+    /* lumpy top, same tile: each lump spans exactly half the tile, so none is cut at the tile edge */
+    radial-gradient(40px 7px at 40px 9px,  var(--snow) 96%, transparent),
+    radial-gradient(40px 9px at 120px 9px, var(--snow) 96%, transparent),
+    /* base layer, high enough that the joins between lumps are flat dips, not notches */
+    linear-gradient(var(--snow), var(--snow)) 0 5px / 100% 15px no-repeat;
+  background-size: 160px 30px, 160px 30px, 160px 30px, 160px 30px, 160px 30px, 160px 30px, 100% 15px;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+  filter:
+    drop-shadow(0 1.5px 0 var(--snow-shade))
+    drop-shadow(0 2px 2px color-mix(in srgb, var(--text) 22%, transparent));
+  pointer-events: none;
+}
+
+/* ── Cards ───────────────────────────────────────── */
+
+/* A jingle bell on the corner of every card */
+[data-skin="christmas"] .card {
+  position: relative;
+}
+[data-skin="christmas"] .card::before {
+  content: '🔔';
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--text) 30%, transparent));
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+
+/* ── Vote cards: a snow cap on top. Pepper emoji, value and stripes stay as they are. ──
+   One solid white shape. A pale rim along its underside makes it read as snow on the cream card. */
+[data-skin="christmas"] .chilli-card::after {
+  content: '';
+  position: absolute;
+  /* Rises above the card and overhangs its sides a little */
+  top: -10px;
+  left: -4px;
+  right: -4px;
+  height: 26px;
+  background:
+    /* drips */
+    radial-gradient(6px 6px at 14% 15px, var(--snow) 96%, transparent),
+    radial-gradient(8px 9px at 39% 15px, var(--snow) 96%, transparent),
+    radial-gradient(5px 5px at 62% 15px, var(--snow) 96%, transparent),
+    radial-gradient(7px 7px at 84% 15px, var(--snow) 96%, transparent),
+    /* lumpy pile on top */
+    radial-gradient(22% 8px at 22% 9px, var(--snow) 96%, transparent),
+    radial-gradient(26% 10px at 56% 10px, var(--snow) 96%, transparent),
+    radial-gradient(20% 7px at 86% 10px, var(--snow) 96%, transparent),
+    /* base layer */
+    linear-gradient(var(--snow), var(--snow)) 0 7px / 100% 10px no-repeat;
+  border-radius: 8px;
+  filter:
+    drop-shadow(0 1.5px 0 var(--snow-shade))
+    drop-shadow(0 2px 2px color-mix(in srgb, var(--text) 22%, transparent));
+  pointer-events: none;
+}
+
+@keyframes christmas-lights {
+  to { background-position-x: 192px, 192px, 192px, 192px, 192px, 192px, 192px, 192px, 192px, 192px, 192px, 192px, 216px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="christmas"] .banner::after { animation: none; }
+}

@@ -4,6 +4,8 @@ export interface SkinDateRange {
   to: string;
 }
 
+import type { ComponentType } from 'react';
+
 export interface Skin {
   // Set as <html data-skin="..."> so the skin's CSS can scope its overrides.
   id: string;
@@ -15,4 +17,8 @@ export interface Skin {
   tagline: string;
   confettiHappy: string[];
   confettiSad: string[];
+  // Extra decor rendered inside the banner. Load it with React.lazy so other skins never download it.
+  bannerDecor: ComponentType | null;
+  // Emojis that mark the players in the room. null keeps the default chef and fiesta set.
+  playerAvatars: string[] | null;
 }

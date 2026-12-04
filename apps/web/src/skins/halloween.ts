@@ -9,4 +9,6 @@ export const halloween: Skin = {
   tagline: 'Rate the spiciness of your tasks... if you dare!',
   confettiHappy: ['🎃', '🌶️', '🦇', '👻', '🍬', '🕸️'],
   confettiSad: ['🪦', '💀', '🕷️', '🥀', '😱', '⚰️', '🕯️', '🫠'],
+  bannerDecor: null,
+  playerAvatars: null,
 };
